@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+   <title>Дело №TANK — Испытание на прочность</title>
+   <meta name="description"
+      content="Журналистское расследование 'Дело №TANK' — хронология, досье, документы, аналитика и сатира.">
+
+   <!-- Bootstrap 5 -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Google Fonts -->
+   <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=PT+Serif:ital@0;1&family=Roboto+Slab:wght@400;700&display=swap"
+      rel="stylesheet">
+   <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+   <header class="site-header bg-light border-bottom">
+      <div class="container d-flex flex-column flex-md-row align-items-center py-3">
+         <a href="/" class="d-flex align-items-center text-dark text-decoration-none">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+               <rect width="24" height="24" rx="4" fill="#d9534f"></rect>
+               <path d="M6 12h12" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <div class="ms-3">
+               <h1 class="h5 mb-0">Дело №TANK</h1>
+               <small class="text-muted">Испытание на прочность — расследование</small>
+            </div>
+         </a>
+
+         <nav class="ms-auto mt-3 mt-md-0">
+            <ul class="nav">
+               <li class="nav-item"><a class="nav-link" href="#timeline">Хронология</a></li>
+               <li class="nav-item"><a class="nav-link" href="#dossier">Досье</a></li>
+               <li class="nav-item"><a class="nav-link" href="#docs">Документы</a></li>
+               <li class="nav-item"><a class="nav-link" href="#satire">Сатира</a></li>
+               <li class="nav-item"><a class="nav-link" href="#contact">Поддержка</a></li>
+            </ul>
+         </nav>
+      </div>
+   </header>
+
+   <main class="container my-4">
+      <!-- Ключевые показатели -->
+      <section class="row g-3 mb-4 align-items-stretch">
+         <div class="col-12 col-md-8">
+            <div class="card h-100">
+               <div class="card-body">
+                  <h2 class="card-title">Последние материалы</h2>
+                  <div id="articles" class="row g-3">
+                     <!-- Карточки материалов (динамически или статично) -->
+                     <div class="col-12 col-sm-6 col-lg-4">
+                        <article class="card h-100">
+                           <img src="https://via.placeholder.com/600x320?text=Материал" class="card-img-top"
+                              alt="Материал">
+                           <div class="card-body d-flex flex-column">
+                              <h3 class="h6">Расследование: как продали 'танк'</h3>
+                              <p class="mb-2 text-muted small">Краткое описание — автор: Механик Справедливости</p>
+                              <p class="flex-grow-1">Короткий анонс материала: что произошло, какие ключевые факты.</p>
+                              <div class="mt-3">
+                                 <a href="#" class="btn btn-sm btn-outline-primary">Читать</a>
+                                 <span class="badge bg-warning text-dark ms-2">Юридическая аналитика</span>
+                              </div>
+                           </div>
+                        </article>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+         <aside class="col-12 col-md-4">
+            <div class="card mb-3">
+               <div class="card-body text-center">
+                  <h3 class="h5">Ключевые показатели</h3>
+                  <div class="d-flex justify-content-between mt-3">
+                     <div>
+                        <div class="h4">3</div>
+                        <small class="text-muted">Исковых заявлений</small>
+                     </div>
+                     <div>
+                        <div class="h4">1 250 000 ₽</div>
+                        <small class="text-muted">Сумма претензий</small>
+                     </div>
+                     <div>
+                        <div class="h4" id="count-subs">512</div>
+                        <small class="text-muted">Подписчиков</small>
+                     </div>
+                  </div>
+                  <form id="subscribeForm" class="mt-3" action="submit.php" method="post">
+                     <input type="hidden" name="type" value="subscribe">
+                     <div class="input-group">
+                        <input name="email" type="email" class="form-control form-control-sm" placeholder="Ваш e-mail"
+                           required>
+                        <button class="btn btn-sm btn-primary" type="submit">Подписаться</button>
+                     </div>
+                     <div id="sub-msg" class="small text-success mt-2" role="status" aria-live="polite"></div>
+                  </form>
+               </div>
+            </div>
+
+            <div class="card">
+               <div class="card-body">
+                  <h4 class="h6">Поиск по сайту</h4>
+                  <input id="siteSearch" class="form-control form-control-sm"
+                     placeholder="Поиск по статьям, документам, досье">
+                  <div id="searchResults" class="mt-2 small"></div>
+               </div>
+            </div>
+         </aside>
+      </section>
+
+      <!-- Хронология -->
+      <section id="timeline" class="mb-4">
+         <h2>Хронология дела</h2>
+         <div id="timelineContainer" class="timeline"></div>
+         <div class="mt-2">
+            <label class="form-label small">Фильтр:</label>
+            <select id="timelineFilter" class="form-select form-select-sm w-auto">
+               <option value="all">Все события</option>
+               <option value="court">Суд</option>
+               <option value="expert">Экспертиза</option>
+               <option value="comm">Переписка</option>
+            </select>
+         </div>
+      </section>
+
+      <!-- Досье персоналий -->
+      <section id="dossier" class="mb-4">
+         <h2>Досье персоналий</h2>
+         <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+               <div class="card h-100">
+                  <img src="https://via.placeholder.com/600x360?text=Кунгуров+Т.В." class="card-img-top" alt="Кунгуров">
+                  <div class="card-body">
+                     <h3 class="h6">"Механик Справедливости"</h3>
+                     <p class="small text-muted">Роль: Истец</p>
+                     <p class="small">Краткая заметка, ключевые цитаты, связанные документы.</p>
+                     <a href="#" class="stretched-link">Читать досье</a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- Документы -->
+      <section id="docs" class="mb-4">
+         <h2>Документация</h2>
+         <div id="docsFilters" class="mb-2">
+            <button class="btn btn-sm btn-outline-secondary me-1 filter-btn" data-type="all">Все</button>
+            <button class="btn btn-sm btn-outline-secondary me-1 filter-btn" data-type="claims">Исковые</button>
+            <button class="btn btn-sm btn-outline-secondary me-1 filter-btn" data-type="expert">Экспертизы</button>
+         </div>
+         <div id="docsGrid" class="row g-3"></div>
+      </section>
+
+      <!-- Сатирический уголок -->
+      <section id="satire" class="mb-4">
+         <h2>Сатирический уголок</h2>
+         <p>Карикатуры, 'гаражный юмор' и шаржи — аккуратно отделённый раздел, чтобы сохранить баланс между серьёзностью
+            расследования и сатирой.</p>
+         <a href="#" class="btn btn-sm btn-warning">Перейти в раздел</a>
+      </section>
+
+      <!-- Контакт / форма подачи истории -->
+      <section id="contact" class="mb-5">
+         <h2>Расскажите свою историю</h2>
+         <form id="storyForm" action="submit.php" method="post">
+            <input type="hidden" name="type" value="story">
+            <div class="mb-3">
+               <label class="form-label">Ваше имя</label>
+               <input class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+               <label class="form-label">E-mail</label>
+               <input class="form-control" name="email" type="email" required>
+            </div>
+            <div class="mb-3">
+               <label class="form-label">Краткое описание ситуации</label>
+               <textarea class="form-control" name="story" rows="6" required></textarea>
+            </div>
+            <div class="mb-3">
+               <button class="btn btn-primary" type="submit">Отправить историю</button>
+               <small class="form-text text-muted ms-2">Мы можем анонимизировать вашу информацию по запросу.</small>
+            </div>
+            <div id="story-msg" class="small text-success" role="status" aria-live="polite"></div>
+         </form>
+      </section>
+
+   </main>
+
+   <footer class="bg-light border-top py-3">
+      <div class="container d-flex justify-content-between">
+         <div class="small">© Дело №TANK — Механик Справедливости</div>
+         <div>
+            <a href="#" class="small me-2">Политика конфиденциальности</a>
+            <a href="#" class="small">Контакты</a>
+         </div>
+      </div>
+   </footer>
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="./js/script.js"></script>
+</body>
+
+</html>

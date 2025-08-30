@@ -1,0 +1,20 @@
+:root{
+   --main:#d9534f; /* красный */
+   --accent:#0275d8; /* синий */
+   --bg:#f8f9fa;
+   --text:#212529;
+   --warn:#f0ad4e;
+ }
+ 
+ body{font-family:'Open Sans',system-ui,Arial; color:var(--text); background:var(--bg);} 
+ .site-header h1{font-family:'Roboto Slab',serif}
+ 
+ .timeline{border-left:3px solid rgba(0,0,0,0.08); padding-left:1rem}
+ .timeline .event{position:relative; margin:1rem 0; padding-left:1rem}
+ .timeline .event::before{content:'';position:absolute; left:-1.6rem; top:0.3rem; width:12px; height:12px; border-radius:50%; background:var(--main);}
+ 
+ .card img{object-fit:cover}
+ 
+ @media (max-width:576px){
+   .site-header .container{padding-left:0.5rem;padding-right:0.5rem}
+ }
