@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Истории посетителей</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Стили -->
+  <style>
+    body {
+      font-family: "Open Sans", sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #d9534f;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    #stories {
+      margin-bottom: 2rem;
+    }
+    .story {
+      border-bottom: 1px solid #ddd;
+      padding: 1rem 0;
+    }
+    .story:last-child {
+      border-bottom: none;
+    }
+    .story-author {
+      font-weight: bold;
+      color: #0275d8;
+    }
+    .story-date {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    input, textarea {
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    button {
+      padding: 0.7rem;
+      font-size: 1rem;
+      background: #0275d8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #025aa5;
+    }
+    #response {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>Истории посетителей</header>
+  <main>
+    <section id="stories-section">
+      <h2>Опубликованные истории</h2>
+      <div id="stories">Загрузка...</div>
+    </section>
+
+    <section id="form-section">
+      <h2>Поделиться своей историей</h2>
+      <form id="story-form" method="POST" action="submit.php">
+        <input type="text" name="author" placeholder="Ваше имя или псевдоним">
+        <textarea name="text" placeholder="Опишите вашу историю" required></textarea>
+        <button type="submit">Отправить</button>
+      </form>
+      <div id="response"></div>
+    </section>
+  </main>
+
+  <!-- Скрипты -->
+  <script>
+  async function loadStories() {
+    const container = document.getElementById("stories");
+    try {
+      const response = await fetch("data/stories.json?nocache=" + Date.now());
+      const stories = await response.json();
+
+      if (!stories.length) {
+        container.innerHTML = "<p>Историй пока нет. Будьте первым!</p>";
+        return;
+      }
+
+      container.innerHTML = "";
+      stories.slice().reverse().forEach(story => {
+        const div = document.createElement("div");
+        div.className = "story";
+        div.innerHTML = `
+          <div class="story-author">${story.author || "Аноним"}</div>
+          <div class="story-date">${story.date}</div>
+          <div class="story-text">${story.text}</div>
+        `;
+        container.appendChild(div);
+      });
+    } catch (err) {
+      container.innerHTML = "<p>Ошибка загрузки историй.</p>";
+      console.error(err);
+    }
+  }
+
+  document.getElementById("story-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const responseDiv = document.getElementById("response");
+
+    try {
+      let response = await fetch("submit.php", {
+        method: "POST",
+        body: formData
+      });
+
+      let result = await response.json();
+      responseDiv.innerText = result.message;
+
+      if (result.ok) {
+        this.reset();
+        loadStories(); // обновляем список
+      }
+    } catch (err) {
+      responseDiv.innerText = "Ошибка отправки";
+      console.error(err);
+    }
+  });
+
+  // Загружаем истории при старте
+  loadStories();
+  </script>
+</body>
+</html>
